@@ -58,7 +58,67 @@ if (showcase) {
   const caption = one('.stone-caption a');
   const rail = one('.cut-rail');
   const labels = ['Round Brilliant','Oval Brilliant','Emerald Cut','Pear Cut','Princess Cut','Cushion Cut','Radiant Cut','Marquise Cut','Asscher Cut','Heart Cut'];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const spinButton = one('.open-spin');
+  const autoButton = one('.auto-switch');
+  const viewer = one('dialog');
+  const glints = one('.glints');
+  const duration = 4500;
   let current = 0;
+  let paused = motion.matches;
+  let visible = false;
+  let timer;
+  const progress = one('.progress').animate(
+    [{strokeDashoffset:1},{strokeDashoffset:0}], {duration,fill:'both'}
+  );
+
+  // Manual selections always get a full interval. Suspend the clock while
+  // inspecting a stone, browsing the menu or viewing another browser tab.
+  function schedule() {
+    clearTimeout(timer);
+    const label = paused ? 'Play slideshow' : 'Pause slideshow';
+    autoButton.setAttribute('aria-label', label);
+    autoButton.title = label;
+    autoButton.classList.toggle('paused',paused);
+    const hold = paused || !visible || document.hidden || viewer.open ||
+      menu.classList.contains('open') || one('[aria-expanded=true]',menu) ||
+      caption.matches(':hover, :focus-visible') || one(':focus-visible',rail) ||
+      showcase.matches(':active');
+    caption.setAttribute('aria-live',hold ? 'polite':'off');
+    progress.pause();
+    progress.currentTime = 0;
+    glints.classList.toggle('still',!!hold);
+    if (hold) return;
+    for (const light of glints.getAnimations({subtree:true})) light.currentTime = 0;
+    progress.play();
+    timer = setTimeout(()=>selectCut(current+1),duration);
+  }
+  autoButton.onclick = () => {
+    paused = !paused;
+    schedule();
+  };
+  motion.addEventListener('change', () => {
+    paused = motion.matches;
+    schedule();
+  });
+  new IntersectionObserver(([entry])=>{
+    visible = entry.isIntersecting && entry.intersectionRatio >= .36;
+    schedule();
+  },{threshold:[0,.36]}).observe(showcase);
+  const changes = new MutationObserver(schedule);
+  changes.observe(viewer,{attributes:true,attributeFilter:['open']});
+  changes.observe(menu,{attributes:true,attributeFilter:['class','aria-expanded'],subtree:true});
+  document.addEventListener('visibilitychange',schedule);
+  window.addEventListener('pageshow',event=>{if(event.persisted) schedule()});
+  for (const type of ['pointerenter','pointerleave','focusin','focusout']) {
+    caption.addEventListener(type,()=>requestAnimationFrame(schedule));
+  }
+  rail.addEventListener('focusin',schedule);
+  rail.addEventListener('focusout',()=>requestAnimationFrame(schedule));
+  showcase.addEventListener('pointerdown',()=>{clearTimeout(timer);progress.pause()});
+  for(const event of ['pointerup','pointercancel']) {
+    window.addEventListener(event,()=>requestAnimationFrame(schedule));
+  }
   function selectCut(index) {
     current = (index + cuts.length) % cuts.length;
     caption.textContent = labels[current];
@@ -68,10 +128,100 @@ if (showcase) {
       cut.setAttribute('aria-pressed', String(current === i));
       stones[i].toggleAttribute('data-current', current === i);
     });
+    spinButton.setAttribute('aria-label','Open 360° view of '+labels[current]);
+    glints.dataset.cut = shapes[current];
     const target = cuts[current];
     rail.scrollTo({left:target.offsetLeft - (rail.clientWidth-target.offsetWidth)/2,
-      behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+      behavior:motion.matches?'instant':'smooth'});
+    schedule();
   }
+  selectCut(0);
+  spinButton.onclick = () => {
+    show(`<div class="spin-content">
+     <p>360° cut illustration</p>
+     <h2 id="dialog-title"></h2>
+     <div class="turntable">
+      <button class="plain" aria-label="Previous cut">${icons.back}</button>
+      <canvas width="760" height="760" tabindex="0" role="img" aria-describedby="drag-note"></canvas>
+      <button class="plain" aria-label="Next cut">${icons.arrow}</button>
+     </div>
+     <p id="drag-note">Drag or use the arrow keys to rotate</p>
+     <div class="spin-actions">
+      <button class="plain rotate"></button>
+      <button class="plain reset-angle">Front view</button>
+      <a class="plain" href="#">Size guide ${icons.arrow}</a>
+     </div>
+    </div>`,'spinner');
+    const canvas = one('canvas',viewer);
+    const rotate = one('.rotate',viewer);
+    let render,frame,previous,drag;
+    let yaw = 0, tilt = 0, rotating = !motion.matches;
+
+    function draw(now) {
+      frame = 0;
+      if(!viewer.open || document.hidden) return;
+      if(rotating && previous) yaw += Math.min(now-previous,70)*Math.PI/6000;
+      previous = now;
+      render(yaw,tilt);
+      if(rotating) frame = requestAnimationFrame(draw);
+    }
+    function update() {
+      const label = rotating ? 'Pause spin' : 'Play spin';
+      if (rotate.textContent !== label) rotate.textContent = label;
+      previous = 0;
+      if(!frame) frame = requestAnimationFrame(draw);
+    }
+    function display(delta) {
+      if(delta) selectCut(current+delta);
+      one('#dialog-title',viewer).textContent = labels[current];
+      one('.spin-actions a',viewer).href = caption.href;
+      canvas.setAttribute('aria-label',labels[current]+' 3D model');
+      render = window.createDiamond(canvas,shapes[current]);
+      yaw = tilt = 0;
+      update();
+    }
+    rotate.onclick = () => {rotating=!rotating;update()};
+    one('.reset-angle',viewer).onclick = () => {rotating=false;yaw=tilt=0;update()};
+    all('.turntable button',viewer).forEach((control,i)=>control.onclick=()=>display(i?1:-1));
+    canvas.onpointerdown = event => {
+      if(!event.isPrimary) return;
+      canvas.setPointerCapture(event.pointerId);
+      drag = {x:event.clientX,y:event.clientY,yaw,tilt};
+      rotating = false;
+      update();
+    };
+    canvas.onpointermove = event => {
+      if(!drag || !event.isPrimary) return;
+      const speed = Math.PI*1.45/canvas.clientWidth;
+      yaw = drag.yaw+(event.clientX-drag.x)*speed;
+      tilt = Math.max(-Math.PI/2,Math.min(Math.PI/2,drag.tilt+(event.clientY-drag.y)*speed));
+      update();
+    };
+    canvas.onlostpointercapture = () => {drag=null};
+    viewer.onkeydown = event => {
+      const key = event.key;
+      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key)) return;
+      event.preventDefault();
+      rotating=false;
+      if(key==='ArrowLeft'||key==='ArrowRight') yaw+=(key==='ArrowRight'?1:-1)*Math.PI/18;
+      else tilt+=(key==='ArrowUp'?-1:1)*Math.PI/18;
+      update();
+    };
+    function resume() {
+      if (motion.matches) rotating=false;
+      if (!document.hidden) update();
+    }
+    document.addEventListener('visibilitychange',resume);
+    motion.addEventListener('change',resume);
+    viewer.addEventListener('close',()=>{
+      cancelAnimationFrame(frame);
+      viewer.onkeydown=null;
+      motion.removeEventListener('change',resume);
+      document.removeEventListener('visibilitychange',resume);
+      schedule();
+    },{once:true});
+    display(0);
+  };
   cuts.forEach((cut,i) => {
     cut.onclick = () => selectCut(i);
     cut.onkeydown = e => {

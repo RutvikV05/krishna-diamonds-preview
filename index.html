@@ -15,10 +15,11 @@
 <meta property="og:description" content="Explore certified lab-grown diamonds and hand-set fine jewellery from Krishna Diamonds. Arrange a private viewing in Surat, India.">
 <meta property="og:image" content="https://rutvikv05.github.io/krishna-diamonds-preview/assets/preview.jpg">
 <link rel="icon" href="assets/Favicone2.png">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=360">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Krishna Diamonds","url":"https://www.krishnadiamonds.co/","telephone":"+919726000426","email":"Krishnalabd@gmail.com","sameAs":["https://www.instagram.com/krishnadiamonds91/"],"address":{"@type":"PostalAddress","streetAddress":"Matavadi","addressLocality":"Surat","addressRegion":"Gujarat","addressCountry":"IN"}}</script>
 <script defer src="catalog.js"></script>
-<script defer src="site.js"></script>
+<script defer src="assets/diamond-view.js"></script>
+<script defer src="site.js?v=360"></script>
 </head>
 <body class="page-index"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
@@ -49,14 +50,23 @@
    <p>Loose diamonds and bespoke fine jewellery, cut and crafted in Surat, India.</p>
    <div class="cover-links"><a class="btn" href="all-diamonds.html">Explore Diamonds <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></a><button class="plain film" data-panel="film"><span><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></svg></span>Watch Film</button></div>
   </div>
+  <button class="plain open-spin" aria-label="Open 360° view of Round Brilliant" aria-haspopup="dialog">
+   <span class="orbit">360°<svg viewBox="0 0 50 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2C-10 11 19 17 38 12S47 3 42 2M13 8l5 5-6 3"/></svg></span>
+  </button>
+  <div class="glints" aria-hidden="true"><i></i><i></i></div>
   <div class="stone-caption">
    <button class="plain" aria-label="Previous diamond shape"><svg class="icon back" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m6-6-6 6 6 6"/></svg></button>
-   <a href="size-chart.html?shape=round" aria-label="Round Brilliant size guide" aria-live="polite">Round Brilliant</a>
+   <a href="size-chart.html?shape=round" aria-label="Round Brilliant size guide" aria-live="off">Round Brilliant</a>
    <button class="plain" aria-label="Next diamond shape"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg></button>
   </div>
  </div>
+ <div class="shape-controls">
+ <button class="plain auto-switch" aria-label="Pause slideshow" title="Pause slideshow">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" opacity=".3"/><circle class="progress" cx="20" cy="20" r="18" pathLength="1"/><path class="pause-mark" d="M17 15v10m6-10v10"/><path class="play-mark" d="M17 14l9 6-9 6Z"/></svg>
+ </button>
  <div class="cut-rail" role="group" aria-label="Choose diamond shape">
   <button class="plain" data-cut="0" aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M24 2a22 22 0 1 1-.01 0Z" stroke-width="1.65"/><path d="M24 2 39.5 8.5 46 24 39.5 39.5 24 46 8.5 39.5 2 24 8.5 8.5ZM24 2 33 15 46 24 33 33 24 46 15 33 2 24 15 15ZM8.5 8.5 24 11 39.5 8.5 37 24 39.5 39.5 24 37 8.5 39.5 11 24ZM24 11 33 15 37 24 33 33 24 37 15 33 11 24 15 15Z" /></svg><span>Round</span></button><button class="plain" data-cut="1" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M24 1C45 1 45 47 24 47S3 1 24 1Z" stroke-width="1.65"/><path d="M24 2 39.5 8.5 46 24 39.5 39.5 24 46 8.5 39.5 2 24 8.5 8.5ZM24 2 33 15 46 24 33 33 24 46 15 33 2 24 15 15ZM8.5 8.5 24 11 39.5 8.5 37 24 39.5 39.5 24 37 8.5 39.5 11 24ZM24 11 33 15 37 24 33 33 24 37 15 33 11 24 15 15Z" transform="translate(6.96 -1.2) scale(.71 1.05)"/></svg><span>Oval</span></button><button class="plain" data-cut="2" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M13 2H35L40 7V41L35 46H13L8 41V7Z" stroke-width="1.65"/><path d="M13 2 17 11H31L35 2M8 7 17 11V37L8 41M40 7 31 11V37L40 41M13 46 17 37H31L35 46M15 6H33L36 9V39L33 42H15L12 39V9Z" /></svg><span>Emerald</span></button><button class="plain" data-cut="3" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M24 1C20 9 7 18 7 30a17 17 0 0 0 34 0C41 18 28 9 24 1Z" stroke-width="1.65"/><path d="M24 1 16 24 7 30 17 37 24 47 31 37 41 30 32 24ZM14 15 24 19 34 15 37 30 36 42 24 39 12 42 11 30ZM24 19 32 24 37 30 31 37 24 39 17 37 11 30 16 24Z" /></svg><span>Pear</span></button><button class="plain" data-cut="4" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M4 4H44V44H4Z" stroke-width="1.65"/><path d="M4 4 16 11H32L44 4 37 16V32L44 44 32 37H16L4 44 11 32V16ZM4 4 16 16H32L44 4M4 44 16 32H32L44 44M16 16V32M32 16V32M4 24 16 16 24 4 32 16 44 24 32 32 24 44 16 32Z" /></svg><span>Princess</span></button><button class="plain" data-cut="5" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M24 3C42 3 45 6 45 24S42 45 24 45S3 42 3 24S6 3 24 3Z" stroke-width="1.65"/><path d="M7 7 24 11 41 7 37 24 41 41 24 37 7 41 11 24ZM24 3 33 15 45 24 33 33 24 45 15 33 3 24 15 15ZM15 15 7 7M33 15 41 7M15 33 7 41M33 33 41 41M24 11 33 15 37 24 33 33 24 37 15 33 11 24 15 15Z" /></svg><span>Cushion</span></button><button class="plain" data-cut="6" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M13 2H35L40 7V41L35 46H13L8 41V7Z" stroke-width="1.65"/><path d="M13 2 24 10 35 2 31 14 40 24 31 34 35 46 24 38 13 46 17 34 8 24 17 14ZM8 7 24 10 40 7 31 14 34 24 31 34 40 41 24 38 8 41 17 34 14 24 17 14ZM24 10 31 14V34L24 38 17 34V14Z" /></svg><span>Radiant</span></button><button class="plain" data-cut="7" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M24 1Q51 24 24 47Q-3 24 24 1Z" stroke-width="1.65"/><path d="M24 1 20 17 10.5 24 20 31 24 47 28 31 37.5 24 28 17ZM15 11 24 14 33 11 32 24 33 37 24 34 15 37 16 24ZM24 14 28 17 32 24 28 31 24 34 20 31 16 24 20 17Z" /></svg><span>Marquise</span></button><button class="plain" data-cut="8" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M14 3H34L45 14V34L34 45H14L3 34V14Z" stroke-width="1.65"/><path d="M16 8H32L40 16V32L32 40H16L8 32V16ZM19 13H29L35 19V29L29 35H19L13 29V19ZM14 3 19 13 24 24 29 13 34 3M3 14 13 19 24 24 13 29 3 34M14 45 19 35 24 24 29 35 34 45M45 14 35 19 24 24 35 29 45 34" /></svg><span>Asscher</span></button><button class="plain" data-cut="9" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M24 44C18 37 2 28 2 16C2 5 16 0 24 10C32 0 46 5 46 16C46 28 30 37 24 44Z" stroke-width="1.65"/><path d="M24 10 15 16 2 16 13 24 24 44 35 24 46 16 33 16ZM10 6 15 16 8 30 24 33 40 30 33 16 38 6M24 10V17L15 16 13 24 24 33 35 24 33 16 24 17" /></svg><span>Heart</span></button>
+ </div>
  </div>
 </section>
 <section class="collections wrap section">

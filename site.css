@@ -302,12 +302,12 @@ button,.btn {transition:scale .15s var(--ease),color .2s,background-color .2s}
  --scale:1;--center:44.1%;--fade:64%;--end:69.5%;
  position:absolute;left:var(--x);top:calc(50% + var(--head)*.34);
  width:calc(var(--art) * var(--scale));max-width:none;
- transform:translate(-50%,calc(-1 * var(--center))) scale(.96);
+ translate:-50% calc(-1 * var(--center));transform:scale(.965);
  mask-image:linear-gradient(90deg,transparent,#000 24%,#000 86%,transparent),linear-gradient(transparent,#000 18%,#000 var(--fade),transparent var(--end));
  mask-composite:intersect;
  opacity:0;transition:opacity .25s ease-out,transform .55s var(--ease)
 }
-.gem[data-current] {opacity:1;transform:translate(-50%,calc(-1 * var(--center))) scale(1);transition-delay:.12s,.08s}
+.gem[data-current] {opacity:1;transform:scale(1);transition-delay:.12s,.08s}
 .gem-cushion {--fade:61%;--end:66.7%}
 .gem-pear {--scale:.78;--center:44.8%;--fade:69%;--end:77%}
 .gem-princess {--center:44.5%;--end:69%}
@@ -465,4 +465,89 @@ button,.btn {transition:scale .15s var(--ease),color .2s,background-color .2s}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::after,*::before {scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+/* Cut photography, glints and turntable */
+.stage {--gem-y:calc(50% + var(--head)*.34)}
+.open-spin,.glints {
+ position:absolute;left:var(--x);top:var(--gem-y);width:calc(var(--art)*.37);
+ aspect-ratio:1;transform:translate(-50%,-50%);z-index:1
+}
+.open-spin {border-radius:50%;cursor:zoom-in}
+.open-spin:active {scale:1}
+.orbit {
+ position:absolute;right:-11%;bottom:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;min-width:54px;height:52px;
+ color:var(--ivory);font-size:16px;letter-spacing:.03em;line-height:1;
+ text-shadow:0 1px 4px #39190796;cursor:pointer
+}
+.orbit svg {margin-top:-2px;width:42px;transition:transform .28s var(--ease)}
+.open-spin:hover svg {transform:scaleX(1.14) translateY(2px)}
+.glints {pointer-events:none;--x1:22%;--y1:14%;--x2:83%;--y2:78%}
+.glints[data-cut="Oval"] {--x1:34%;--x2:77%}
+.glints[data-cut="Emerald"],.glints[data-cut="Radiant"] {--x1:25%;--y1:7%;--x2:82%;--y2:86%}
+.glints[data-cut="Pear"] {--x1:37%;--y1:27%;--x2:78%}
+.glints[data-cut="Princess"],.glints[data-cut="Cushion"],.glints[data-cut="Asscher"] {--x1:14%;--y1:12%;--x2:90%;--y2:83%}
+.glints[data-cut="Marquise"] {--x1:31%;--y1:28%;--x2:65%}
+.glints[data-cut="Heart"] {--x1:22%;--y1:12%;--x2:73%;--y2:74%}
+.glints i {position:absolute;left:var(--x1);top:var(--y1);width:30%;aspect-ratio:1;background:radial-gradient(circle,#fff 3%,#fffbee9c 10%,#ffd89523 34%,transparent 69%);opacity:0;animation:fire 4.5s 1s infinite}
+.glints i+i {left:var(--x2);top:var(--y2);width:22%;animation-delay:2.8s}
+.glints i:before,.glints i:after {content:"";position:absolute;inset:0;background:white;clip-path:polygon(0 50%,46% 48.8%,49% 46%,50% 0,51% 46%,54% 48.8%,100% 50%,54% 51.2%,51% 54%,50% 100%,49% 54%,46% 51.2%)}
+.glints i:after {transform:rotate(45deg) scale(.52);opacity:.75}
+.glints.still i {animation:none}
+@keyframes fire {
+ 0%,26%,100% {opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-12deg)}
+ 9% {opacity:.97;transform:translate(-50%,-50%) scale(1) rotate(3deg)}
+ 15% {opacity:.53;transform:translate(-50%,-50%) scale(.63) rotate(9deg)}
+}
+.shape-controls {display:flex;align-items:center;position:relative;z-index:2;width:88%;margin:auto;border-top:1px solid #f7f5f050}
+.shape-controls .cut-rail {border:0;flex:1;min-width:0;width:auto}
+.auto-switch {order:2;flex:none;width:44px;height:44px;margin-left:2%;color:var(--ivory);border-radius:50%}
+.auto-switch:hover {background:#ffffff18}
+.auto-switch svg {width:34px;fill:none;stroke:currentColor;stroke-width:1.2}
+.auto-switch .pause-mark {stroke-width:2.35}
+.auto-switch .progress {stroke-dasharray:1;transform:rotate(-90deg);transform-origin:center}
+.auto-switch .play-mark {display:none;fill:currentColor;stroke:none}
+.auto-switch.paused .play-mark {display:block}
+.auto-switch.paused .pause-mark,.auto-switch.paused .progress {display:none}
+
+dialog.spinner {width:min(680px,94vw);color:var(--ivory);background:radial-gradient(ellipse at 53% 44%,var(--brand),#421f09 85%)}
+.spinner .close-dialog {color:var(--ivory);background:#ffffff12}
+.spinner #panel {padding:clamp(30px,5vh,48px) 4% clamp(20px,4vh,42px);text-align:center}
+.spin-content>p:first-child {font-size:14px;color:var(--cream);letter-spacing:.07em}
+.spinner #dialog-title {margin:8px 0 0;font-size:clamp(27px,5vw,47px)}
+.turntable {display:flex;align-items:center;justify-content:space-between;position:relative;margin:1vh auto}
+.turntable canvas {width:min(48dvh,calc(100% - 90px));height:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 16px 18px #210d054d)}
+.turntable canvas:active {cursor:grabbing}
+.turntable button {width:44px;height:44px;border-radius:50%}
+.turntable button:hover {background:#fff2}
+#drag-note {font-size:14px;color:var(--cream)}
+.spin-actions {border-top:1px solid #fff4;padding-top:12px;margin:24px 4% 0;display:grid;grid-template-columns:repeat(3,1fr);font-size:15px}
+.spin-actions>* {height:44px;gap:4px}
+.spin-actions .arrow {width:16px;transform:rotate(-45deg)}
+.spin-actions>*:hover {color:var(--sand)}
+@media(max-width:1040px) {
+ .shape-controls {width:95%}
+ .orbit {right:-15%}
+}
+@media(max-width:760px) {
+ .stage {--gem-y:calc(var(--head) + (var(--stage) - var(--head) - 282px)*.43)}
+ .shape-controls {width:100%;padding-right:5px}
+ .shape-controls .cut-rail {padding-inline:0}
+ .auto-switch {margin-left:1%}
+ .auto-switch svg {width:30px}
+ .orbit {right:-22%;bottom:-2%;font-size:14px}
+ .orbit svg {width:35px}
+ .spin-actions {margin:16px 0 0;font-size:13px}
+ .spin-actions .arrow {width:13px}
+ .spinner .close-dialog {width:35px;height:35px;top:7px;right:7px}
+ .turntable canvas {width:min(48dvh,calc(100% - 74px))}
+ .turntable button {width:37px}
+}
+@media(max-width:365px) {
+ .cut-rail button {width:25%}
+ .spin-actions {font-size:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .glints {display:none}
 }
